@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [1bc3e5e] - 2026-12-24 21:31:00 IST
+
+- **Progression**: `95b3b9d` --> `f24a46a` --> `1bc3e5e`
+- **Old Commit Hash**: `95b3b9d`
+- **New Commit Hash**: `1bc3e5e`
+- **Timestamp (IST)**: `2026-12-24 21:31:00 IST`
+- **Commit Message**: `docs(release): add image preview, profile editing, report export, and README`
+
+### Progression Summary
+Added `ImagePreviewScreen` with JPEG/PNG/10 MB validation, replace/remove controls, and cancellable submission from `IdentifyScreen`.
+Wired profile name editing and local password change dialogs into `ProfileScreen`.
+Added copy/export report summary action to `EncounterReportsScreen`.
+Completed `README.md` with SnakeSafe architecture, commands, medical sources, and prototype limitations.
+
+### Keylogger Report
+No keylogger `.log` file was recorded in `setup/keylogger/Windows/logs/` for this session (only `.gitkeep` is present).
+Because `klog.exe` is not built in this environment, no keystroke comparison could be performed against the staged files.
+Changes were applied and verified via `flutter analyze --no-fatal-infos` (0 errors/warnings) and `flutter test` (6/6 passed).
+
+---
+
 ## [95b3b9d] - 2026-12-24 21:05:00 IST
 
 - **Progression**: `0bc95d4` --> `95b3b9d`
