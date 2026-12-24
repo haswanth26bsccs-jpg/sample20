@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/utils/validators.dart';
 import '../../state/app_state.dart';
 import '../auth/login_screen.dart';
 import '../encyclopedia/bookmarks_screen.dart';
@@ -12,6 +13,104 @@ class ProfileScreen extends StatelessWidget {
   final AppState appState;
 
   const ProfileScreen({super.key, required this.appState});
+
+  Future<void> _editName(BuildContext context) async {
+    final formKey = GlobalKey<FormState>();
+    final ctrl = TextEditingController(text: appState.currentUser.name);
+    await showDialog<void>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Edit Profile Name'),
+        content: Form(
+          key: formKey,
+          child: TextFormField(
+            controller: ctrl,
+            decoration: const InputDecoration(labelText: 'Full Name'),
+            validator: Validators.validateName,
+          ),
+        ),
+        actions: [
+          TextButton(
+              onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
+          FilledButton(
+            onPressed: () async {
+              if (!formKey.currentState!.validate()) return;
+              await appState.updateProfileName(ctrl.text);
+              if (ctx.mounted) Navigator.pop(ctx);
+            },
+            child: const Text('Save'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _changePassword(BuildContext context) async {
+    final formKey = GlobalKey<FormState>();
+    final curCtrl = TextEditingController();
+    final newCtrl = TextEditingController();
+    String? err;
+    await showDialog<void>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setDialogState) => AlertDialog(
+          title: const Text('Change Password'),
+          content: Form(
+            key: formKey,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (err != null)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 8),
+                    child: Text(err!,
+                        style: TextStyle(
+                            color: Theme.of(ctx).colorScheme.error)),
+                  ),
+                TextFormField(
+                  controller: curCtrl,
+                  obscureText: true,
+                  decoration:
+                      const InputDecoration(labelText: 'Current Password'),
+                  validator: Validators.validatePassword,
+                ),
+                const SizedBox(height: 8),
+                TextFormField(
+                  controller: newCtrl,
+                  obscureText: true,
+                  decoration: const InputDecoration(labelText: 'New Password'),
+                  validator: Validators.validatePassword,
+                ),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(
+                onPressed: () => Navigator.pop(ctx),
+                child: const Text('Cancel')),
+            FilledButton(
+              onPressed: () async {
+                if (!formKey.currentState!.validate()) return;
+                final res = await appState.changePassword(
+                    curCtrl.text, newCtrl.text);
+                if (res != null) {
+                  setDialogState(() => err = res);
+                  return;
+                }
+                if (ctx.mounted) {
+                  Navigator.pop(ctx);
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content: Text('Password updated.')),
+                  );
+                }
+              },
+              child: const Text('Update'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -110,6 +209,16 @@ class ProfileScreen extends StatelessWidget {
               ),
               if (!user.isGuest) ...[
                 const Divider(),
+                ListTile(
+                  leading: const Icon(Icons.edit_outlined),
+                  title: const Text('Edit Profile Name'),
+                  onTap: () => _editName(context),
+                ),
+                ListTile(
+                  leading: const Icon(Icons.lock_outline),
+                  title: const Text('Change Password'),
+                  onTap: () => _changePassword(context),
+                ),
                 ListTile(
                   leading: const Icon(Icons.logout),
                   title: const Text('Logout'),

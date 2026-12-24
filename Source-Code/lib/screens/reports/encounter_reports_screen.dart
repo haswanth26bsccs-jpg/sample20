@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import '../../core/utils/validators.dart';
 import '../../models/models.dart';
 import '../../state/app_state.dart';
@@ -197,6 +198,28 @@ class _EncounterReportsScreenState extends State<EncounterReportsScreen> {
                               trailing: Row(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
+                                  IconButton(
+                                    tooltip: 'Copy Report Summary',
+                                    icon: const Icon(Icons.copy_outlined),
+                                    onPressed: () async {
+                                      final text =
+                                          'SnakeSafe Encounter Report\n'
+                                          'Category: ${r.category}\n'
+                                          'Area: ${r.approximateLocation}\n'
+                                          'Possible Species: ${r.possibleSpecies}\n'
+                                          'Notes: ${r.description}';
+                                      await Clipboard.setData(
+                                          ClipboardData(text: text));
+                                      if (context.mounted) {
+                                        ScaffoldMessenger.of(context)
+                                            .showSnackBar(
+                                          const SnackBar(
+                                              content: Text(
+                                                  'Report summary copied.')),
+                                        );
+                                      }
+                                    },
+                                  ),
                                   IconButton(
                                     tooltip: 'Edit',
                                     icon: const Icon(Icons.edit_outlined),

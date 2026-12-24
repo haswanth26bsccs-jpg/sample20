@@ -6,6 +6,7 @@ import '../../state/app_state.dart';
 import '../../widgets/safety_banner.dart';
 import 'identification_history_screen.dart';
 import 'identification_result_screen.dart';
+import 'image_preview_screen.dart';
 
 class IdentifyScreen extends StatefulWidget {
   final AppState appState;
@@ -55,8 +56,20 @@ class _IdentifyScreenState extends State<IdentifyScreen> {
         maxWidth: 1280,
         imageQuality: 85,
       );
-      if (file == null) return;
-      setState(() => _selectedImagePath = file.path);
+      if (file == null || !mounted) return;
+      await Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => ImagePreviewScreen(
+            appState: widget.appState,
+            imageFile: file,
+            onReplace: () => _picker.pickImage(
+              source: source,
+              maxWidth: 1280,
+              imageQuality: 85,
+            ),
+          ),
+        ),
+      );
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
