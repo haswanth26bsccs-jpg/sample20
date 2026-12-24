@@ -1,0 +1,58 @@
+import '../../models/models.dart';
+
+/// Clearly labelled demonstration rescuer directory.
+/// Note: Fictional demonstration records have calling disabled (`isDemo: true`).
+/// Users may add their own verified local rescuer or forest department contacts.
+const List<RescuerRecord> bundledDemoRescuers = [
+  RescuerRecord(
+    id: 'demo_rescuer_1',
+    name: 'Demonstration Wildlife Unit — Chennai',
+    organization: 'SnakeSafe Demo Directory (Sample Only)',
+    city: 'Chennai',
+    district: 'Chennai',
+    state: 'Tamil Nadu',
+    phone: '000-000-0000',
+    serviceArea: 'Chennai Metropolitan Area (Demonstration)',
+    verificationStatus: 'Demonstration Record — Not Live',
+    source: 'SnakeSafe Bundled Demo Data',
+    lastVerifiedDate: '2026-12-24',
+    isDemo: true,
+    latitude: 13.0827,
+    longitude: 80.2707,
+    availabilityNote: 'Demo record only. Calling disabled.',
+  ),
+  RescuerRecord(
+    id: 'demo_rescuer_2',
+    name: 'Demonstration Rescue Desk — Bengaluru',
+    organization: 'SnakeSafe Demo Directory (Sample Only)',
+    city: 'Bengaluru',
+    district: 'Bengaluru Urban',
+    state: 'Karnataka',
+    phone: '000-000-0000',
+    serviceArea: 'Bengaluru Urban (Demonstration)',
+    verificationStatus: 'Demonstration Record — Not Live',
+    source: 'SnakeSafe Bundled Demo Data',
+    lastVerifiedDate: '2026-12-24',
+    isDemo: true,
+    latitude: 12.9716,
+    longitude: 77.5946,
+    availabilityNote: 'Demo record only. Calling disabled.',
+  ),
+  RescuerRecord(
+    id: 'demo_rescuer_3',
+    name: 'Demonstration Forest Cell — Pune',
+    organization: 'SnakeSafe Demo Directory (Sample Only)',
+    city: 'Pune',
+    district: 'Pune',
+    state: 'Maharashtra',
+    phone: '000-000-0000',
+    serviceArea: 'Pune District (Demonstration)',
+    verificationStatus: 'Demonstration Record — Not Live',
+    source: 'SnakeSafe Bundled Demo Data',
+    lastVerifiedDate: '2026-12-24',
+    isDemo: true,
+    latitude: 18.5204,
+    longitude: 73.8567,
+    availabilityNote: 'Demo record only. Calling disabled.',
+  ),
+];
